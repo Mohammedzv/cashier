@@ -8,15 +8,30 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--gold);color:#17212b;font-weight:700}.layout{display:flex;min-height:100vh}.side{width:235px;background:var(--nav);color:#fff;padding:22px 14px;flex-shrink:0}.brand{font-size:23px;font-weight:900;letter-spacing:1px;margin:4px 10px 6px}.subbrand{color:#aab6c4;font-size:12px;margin:0 10px 26px}.nav button{display:block;width:100%;text-align:right;margin:5px 0;background:transparent;color:#d7e0e9;font-weight:500}.nav button.active,.nav button:hover{background:#24354a;color:#fff}.main{flex:1;padding:24px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.top h1{font-size:24px;margin:0}.muted{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:30px;background:#fff;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 2px 8px #18253608}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:9px}.section{margin-top:20px}.section h2{font-size:17px;margin:0 0 13px}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{background:#edf1f4;color:#273746}.danger{background:#fae9e9;color:var(--red)}.green{background:#e5f5ee;color:var(--green)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:12px 9px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;background:#fafbfc}tr:last-child td{border:0}.formrow{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.formrow input,.formrow select{flex:1;min-width:130px;border:1px solid var(--line);border-radius:9px;padding:11px;background:white;color:var(--ink)}.view{display:none}.view.active{display:block}.empty{padding:25px;text-align:center;color:var(--muted)}.badge{padding:4px 8px;border-radius:20px;background:#edf5f1;color:var(--green);font-size:11px}.receipt{background:#fff;border:1px dashed #b8c2cc;border-radius:10px;padding:14px;margin-top:12px}.bar{height:8px;background:#edf0f3;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:var(--gold)}.hint{font-size:12px;color:var(--muted);line-height:1.7}.mobile-menu{display:none}
 @media(max-width:850px){.side{width:190px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.main{padding:16px}}
 @media(max-width:600px){.layout{display:block}.side{width:100%;padding:12px}.brand{display:inline-block;margin:0 8px}.subbrand{display:inline-block;margin:0}.nav{display:flex;overflow:auto;gap:4px;margin-top:10px}.nav button{white-space:nowrap;width:auto;margin:0;padding:9px 12px}.main{padding:14px}.top h1{font-size:19px}.grid{gap:8px}.card{padding:12px}.stat strong{font-size:20px}table{min-width:560px}.tablewrap{overflow:auto}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+#authScreen{position:fixed;inset:0;background:#101c2b;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+#authBox{width:min(420px,100%);background:#fff;color:#17212b;border-radius:16px;padding:24px}
+#authBox input{display:block;width:100%;margin:10px 0;padding:12px;border:1px solid #ddd;border-radius:8px}
+#authMsg{color:#c44848;font-size:13px;margin-top:10px}
+#logoutBtn{background:#24354a;color:#fff;margin-top:10px}
 </style></head>
 <body>
+<div id="authScreen"><div id="authBox">
+<h2>BARBER PRO</h2><p>تسجيل دخول للنظام الأونلاين</p>
+<input id="authEmail" type="email" placeholder="البريد الإلكتروني">
+<input id="authPassword" type="password" placeholder="كلمة المرور">
+<button id="loginBtn" style="width:100%">تسجيل الدخول</button>
+<div id="authMsg"></div><p class="hint">إنشاء الحسابات من لوحة Supabase بواسطة المدير.</p>
+</div></div>
 <div class="layout">
 <aside class="side"><div class="brand">BARBER PRO</div><div class="subbrand">نظام إدارة صالون الحلاقة</div>
 <nav class="nav" id="nav">
 <button class="active" data-view="dashboard">لوحة التحكم</button><button data-view="cashier">الكاشير</button><button data-view="employees">العمال</button><button data-view="inventory">المخزن</button><button data-view="payroll">الرواتب</button><button data-view="reports">التقارير</button><button data-view="settings">الإعدادات</button>
 </nav></aside>
 <main class="main">
-<header class="top"><div><h1 id="pageTitle">لوحة التحكم</h1><div class="muted">متابعة وإدارة الصالون في مكان واحد</div></div><div class="pill">● فرع واحد · جنيه مصري</div></header>
+<header class="top"><div><h1 id="pageTitle">لوحة التحكم</h1><div class="muted">متابعة وإدارة الصالون في مكان واحد</div></div><div><span class="pill" id="userBadge">● فرع واحد · جنيه مصري</span><button id="logoutBtn">تسجيل الخروج</button></div></header>
 <section class="view active" id="dashboard">
 <div class="grid">
 <div class="card stat"><small>إيراد اليوم</small><strong id="todayRevenue">0 ج.م</strong><span class="muted">من الفواتير المسجلة</span></div>
@@ -47,12 +62,25 @@
 <section class="view" id="settings"><div class="card"><h2>إعدادات النظام</h2><p>اسم النظام: BARBER PRO</p><p>العملة: الجنيه المصري (ج.م)</p><p>عدد الفروع: فرع واحد</p><p>وحدات المخزن: جرام / مللي / قطعة</p><p class="hint">هذه نسخة أولية تعمل على نفس المتصفح والجهاز. لا يوجد حتى الآن تسجيل دخول آمن أو مزامنة بين أجهزة متعددة أو نسخ احتياطي سحابي.</p><button class="danger" onclick="if(confirm('مسح كل بيانات النسخة التجريبية؟')){localStorage.removeItem('barberProData');location.reload()}">مسح بيانات التجربة</button></div></section>
 </main></div>
 <script>
-const key='barberProData';
-let db=JSON.parse(localStorage.getItem(key)||'null')||{employees:[],sales:[],items:[],payments:[]};
+const SUPABASE_URL='https://bqemasjgwndopjozmqtg.supabase.co';
+const SUPABASE_KEY='sb_publishable_Pa99Y51izyHqM3N_Ljf13Q_2WyGVJPh';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,currentRole='cashier';
+let db={employees:[],sales:[],items:[],payments:[],stockMoves:[]};
 const money=n=>(Number(n)||0).toLocaleString('ar-EG')+' ج.م';
 const now=()=>new Date().toLocaleString('ar-EG');
 const dateKey=d=>new Date(d).toISOString().slice(0,10);
-function save(){localStorage.setItem(key,JSON.stringify(db));render()}
+async function loadCloud(){
+ const {data,error}=await sb.from('barber_data').select('data').eq('id',1).maybeSingle();
+ if(error) throw error;
+ db=data?.data||{employees:[],sales:[],items:[],payments:[],stockMoves:[]};
+ render();
+}
+async function save(){
+ const {error}=await sb.from('barber_data').upsert({id:1,data:db,updated_by:currentUser.id,updated_at:new Date().toISOString()});
+ if(error){alert('تعذر حفظ البيانات أونلاين: '+error.message);return}
+ render();
+}
 function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.getElementById('pageTitle').textContent=document.querySelector('[data-view="'+v+'"]').textContent}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.view));
 function addEmployee(){let name=empName.value.trim();if(!name)return alert('اكتب اسم العامل');db.employees.push({id:Date.now(),name,phone:empPhone.value,salary:+empSalary.value||0,rate:+empRate.value||0});empName.value=empPhone.value=empSalary.value=empRate.value='';save()}
