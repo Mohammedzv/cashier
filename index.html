@@ -1,27 +1,22 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BARBER PRO | نظام إدارة صالون الحلاقة</title>
-<style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#718096;--line:#e6ebef;--nav:#101c2b;--gold:#d5a84b;--green:#16845b;--red:#c44848}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--gold);color:#17212b;font-weight:700}.layout{display:flex;min-height:100vh}.side{width:235px;background:var(--nav);color:#fff;padding:22px 14px;flex-shrink:0}.brand{font-size:23px;font-weight:900;letter-spacing:1px;margin:4px 10px 6px}.subbrand{color:#aab6c4;font-size:12px;margin:0 10px 26px}.nav button{display:block;width:100%;text-align:right;margin:5px 0;background:transparent;color:#d7e0e9;font-weight:500}.nav button.active,.nav button:hover{background:#24354a;color:#fff}.main{flex:1;padding:24px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.top h1{font-size:24px;margin:0}.muted{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:30px;background:#fff;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 2px 8px #18253608}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:9px}.section{margin-top:20px}.section h2{font-size:17px;margin:0 0 13px}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{background:#edf1f4;color:#273746}.danger{background:#fae9e9;color:var(--red)}.green{background:#e5f5ee;color:var(--green)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:12px 9px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;background:#fafbfc}tr:last-child td{border:0}.formrow{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.formrow input,.formrow select{flex:1;min-width:130px;border:1px solid var(--line);border-radius:9px;padding:11px;background:white;color:var(--ink)}.view{display:none}.view.active{display:block}.empty{padding:25px;text-align:center;color:var(--muted)}.badge{padding:4px 8px;border-radius:20px;background:#edf5f1;color:var(--green);font-size:11px}.receipt{background:#fff;border:1px dashed #b8c2cc;border-radius:10px;padding:14px;margin-top:12px}.bar{height:8px;background:#edf0f3;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:var(--gold)}.hint{font-size:12px;color:var(--muted);line-height:1.7}.mobile-menu{display:none}
-@media(max-width:850px){.side{width:190px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.main{padding:16px}}
-@media(max-width:600px){.layout{display:block}.side{width:100%;padding:12px}.brand{display:inline-block;margin:0 8px}.subbrand{display:inline-block;margin:0}.nav{display:flex;overflow:auto;gap:4px;margin-top:10px}.nav button{white-space:nowrap;width:auto;margin:0;padding:9px 12px}.main{padding:14px}.top h1{font-size:19px}.grid{gap:8px}.card{padding:12px}.stat strong{font-size:20px}table{min-width:560px}.tablewrap{overflow:auto}}
-</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-#authScreen{position:fixed;inset:0;background:#101c2b;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-#authBox{width:min(420px,100%);background:#fff;color:#17212b;border-radius:16px;padding:24px}
-#authBox input{display:block;width:100%;margin:10px 0;padding:12px;border:1px solid #ddd;border-radius:8px}
-#authMsg{color:#c44848;font-size:13px;margin-top:10px}
-#logoutBtn{background:#24354a;color:#fff;margin-top:10px}
-</style></head>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#718096;--line:#e6ebef;--nav:#101c2b;--gold:#d5a84b;--green:#16845b;--red:#c44848}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--gold);color:#17212b;font-weight:700}.layout{display:flex;min-height:100vh}.side{width:235px;background:var(--nav);color:#fff;padding:22px 14px;flex-shrink:0}.brand{font-size:23px;font-weight:900;margin:4px 10px 6px}.subbrand{color:#aab6c4;font-size:12px;margin:0 10px 26px}.nav button{display:block;width:100%;text-align:right;margin:5px 0;background:transparent;color:#d7e0e9;font-weight:500}.nav button.active,.nav button:hover{background:#24354a;color:#fff}.main{flex:1;padding:24px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}.top h1{font-size:24px;margin:0}.muted{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:30px;background:#fff;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 2px 8px #18253608}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:9px}.section{margin-top:20px}.section h2,.card h2{font-size:17px;margin:0 0 13px}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{background:#edf1f4;color:#273746}.danger{background:#fae9e9;color:var(--red)}.green{background:#e5f5ee;color:var(--green)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:12px 9px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;background:#fafbfc}.formrow{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.formrow input,.formrow select{flex:1;min-width:130px;border:1px solid var(--line);border-radius:9px;padding:11px;background:white;color:var(--ink)}.view{display:none}.view.active{display:block}.empty{padding:25px;text-align:center;color:var(--muted)}.badge{padding:4px 8px;border-radius:20px;background:#edf5f1;color:var(--green);font-size:11px}.receipt{background:#fff;border:1px dashed #b8c2cc;border-radius:10px;padding:14px;margin-top:12px}.hint{font-size:12px;color:var(--muted);line-height:1.7}.tablewrap{overflow:auto}#authScreen{position:fixed;inset:0;background:#101c2b;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}#authBox{width:min(420px,100%);background:#fff;color:#17212b;border-radius:16px;padding:24px}#authBox input{display:block;width:100%;margin:10px 0;padding:12px;border:1px solid #ddd;border-radius:8px}#authMsg{color:var(--red);font-size:13px;margin-top:10px;line-height:1.6}#logoutBtn{background:#24354a;color:#fff}.hidden{display:none!important}
+@media(max-width:850px){.side{width:190px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.main{padding:16px}}
+@media(max-width:600px){.layout{display:block}.side{width:100%;padding:12px}.brand{display:inline-block;margin:0 8px}.subbrand{display:inline-block;margin:0}.nav{display:flex;overflow:auto;gap:4px;margin-top:10px}.nav button{white-space:nowrap;width:auto;margin:0;padding:9px 12px}.main{padding:14px}.top h1{font-size:19px}.grid{gap:8px}.card{padding:12px}.stat strong{font-size:20px}table{min-width:560px}}
+</style>
+</head>
 <body>
 <div id="authScreen"><div id="authBox">
 <h2>BARBER PRO</h2><p>تسجيل دخول للنظام الأونلاين</p>
-<input id="authEmail" type="email" placeholder="البريد الإلكتروني">
-<input id="authPassword" type="password" placeholder="كلمة المرور">
+<input id="authEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
+<input id="authPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور">
 <button id="loginBtn" style="width:100%">تسجيل الدخول</button>
 <div id="authMsg"></div><p class="hint">إنشاء الحسابات من لوحة Supabase بواسطة المدير.</p>
 </div></div>
@@ -31,74 +26,155 @@
 <button class="active" data-view="dashboard">لوحة التحكم</button><button data-view="cashier">الكاشير</button><button data-view="employees">العمال</button><button data-view="inventory">المخزن</button><button data-view="payroll">الرواتب</button><button data-view="reports">التقارير</button><button data-view="settings">الإعدادات</button>
 </nav></aside>
 <main class="main">
-<header class="top"><div><h1 id="pageTitle">لوحة التحكم</h1><div class="muted">متابعة وإدارة الصالون في مكان واحد</div></div><div><span class="pill" id="userBadge">● فرع واحد · جنيه مصري</span><button id="logoutBtn">تسجيل الخروج</button></div></header>
+<header class="top"><div><h1 id="pageTitle">لوحة التحكم</h1><div class="muted">متابعة وإدارة الصالون في مكان واحد</div></div><div><span class="pill" id="userBadge">غير مسجل</span> <button id="logoutBtn">تسجيل الخروج</button></div></header>
 <section class="view active" id="dashboard">
 <div class="grid">
 <div class="card stat"><small>إيراد اليوم</small><strong id="todayRevenue">0 ج.م</strong><span class="muted">من الفواتير المسجلة</span></div>
 <div class="card stat"><small>عدد العملاء اليوم</small><strong id="todayClients">0</strong><span class="muted">عميل</span></div>
-<div class="card stat"><small>مصروفات اليوم</small><strong id="todayExpenses">0 ج.م</strong><span class="muted">مصروفات مسجلة</span></div>
+<div class="card stat"><small>مصروفات اليوم</small><strong id="todayExpenses">0 ج.م</strong><span class="muted">حركات الرواتب</span></div>
 <div class="card stat"><small>عدد العمال</small><strong id="employeeCount">0</strong><span class="muted">عامل مسجل</span></div>
 </div>
-<div class="two section"><div class="card"><h2>آخر عمليات الكاشير</h2><div class="tablewrap"><table><thead><tr><th>الوقت</th><th>العميل</th><th>العامل</th><th>الإجمالي</th></tr></thead><tbody id="recentSales"></tbody></table></div></div>
-<div class="card"><h2>تنبيهات المخزن</h2><div id="lowStock" class="hint"></div></div></div>
+<div class="two section"><div class="card"><h2>آخر عمليات الكاشير</h2><div class="tablewrap"><table><thead><tr><th>الوقت</th><th>العميل</th><th>العامل</th><th>الإجمالي</th></tr></thead><tbody id="recentSales"></tbody></table></div></div><div class="card"><h2>تنبيهات المخزن</h2><div id="lowStock" class="hint"></div></div></div>
 </section>
-<section class="view" id="cashier">
-<div class="two"><div class="card"><h2>تسجيل فاتورة جديدة</h2>
+<section class="view" id="cashier"><div class="two"><div class="card"><h2>تسجيل فاتورة جديدة</h2>
 <div class="formrow"><input id="clientName" placeholder="اسم العميل (اختياري)"><select id="workerSelect"></select></div>
 <div class="formrow"><select id="serviceSelect"><option value="حلاقة شعر|100">حلاقة شعر - 100 ج.م</option><option value="حلاقة ذقن|60">حلاقة ذقن - 60 ج.م</option><option value="شعر وذقن|140">شعر وذقن - 140 ج.م</option><option value="صبغة|200">صبغة - 200 ج.م</option><option value="خدمة أخرى|0">خدمة أخرى</option></select><input id="servicePrice" type="number" min="0" placeholder="السعر بالجنيه"></div>
 <div class="formrow"><input id="serviceDetails" placeholder="تفاصيل الخدمة المقدمة للعميل"></div>
 <div class="formrow"><select id="payment"><option>نقدي</option><option>فيزا</option><option>محفظة إلكترونية</option></select><input id="commission" type="number" min="0" placeholder="عمولة العامل (ج.م)"></div>
-<button onclick="addSale()">حفظ الفاتورة</button><div class="hint">كل فاتورة تحفظ اسم العامل والخدمة وتفاصيلها وطريقة الدفع.</div><div id="saleMessage"></div>
-</div>
-<div class="card"><h2>ملخص الفاتورة</h2><p class="muted">اختر الخدمة واكتب السعر ثم احفظ الفاتورة.</p><div class="receipt"><div class="muted">إجمالي الفاتورة</div><strong id="invoiceTotal" style="font-size:28px">0 ج.م</strong><hr style="border:0;border-top:1px solid var(--line)"><div class="hint">العملة: الجنيه المصري<br>سيتم تسجيل العملية ضمن حركة الكاشير اليومية.</div></div></div></div>
-<div class="card section"><h2>سجل الفواتير</h2><div class="tablewrap"><table><thead><tr><th>التاريخ والوقت</th><th>العميل</th><th>العامل</th><th>الخدمة والتفاصيل</th><th>الدفع</th><th>الإجمالي</th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
-</section>
+<button onclick="addSale()">حفظ الفاتورة</button><div class="hint">الفواتير تُحفظ في قاعدة البيانات المشتركة.</div><div id="saleMessage"></div></div>
+<div class="card"><h2>ملخص الفاتورة</h2><p class="muted">اختر الخدمة واكتب السعر ثم احفظ الفاتورة.</p><div class="receipt"><div class="muted">إجمالي الفاتورة</div><strong id="invoiceTotal" style="font-size:28px">0 ج.م</strong><hr><div class="hint">العملة: الجنيه المصري</div></div></div></div>
+<div class="card section"><h2>سجل الفواتير</h2><div class="tablewrap"><table><thead><tr><th>التاريخ والوقت</th><th>العميل</th><th>العامل</th><th>الخدمة والتفاصيل</th><th>الدفع</th><th>الإجمالي</th></tr></thead><tbody id="salesRows"></tbody></table></div></div></section>
 <section class="view" id="employees"><div class="card"><h2>إضافة عامل</h2><div class="formrow"><input id="empName" placeholder="اسم العامل"><input id="empPhone" placeholder="رقم الهاتف"><input id="empSalary" type="number" placeholder="المرتب الثابت بالجنيه"><input id="empRate" type="number" placeholder="نسبة العمولة %"></div><button onclick="addEmployee()">إضافة العامل</button></div><div class="card section"><h2>قائمة العمال</h2><div class="tablewrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>المرتب الثابت</th><th>العمولة</th><th>إجمالي خدماته</th></tr></thead><tbody id="employeeRows"></tbody></table></div></div></section>
-<section class="view" id="inventory"><div class="card"><h2>إضافة صنف للمخزن</h2><div class="formrow"><input id="itemName" placeholder="اسم الصنف"><select id="itemUnit"><option>قطعة</option><option>جرام</option><option>مللي</option></select><input id="itemQty" type="number" min="0" step="0.01" placeholder="الكمية الحالية"><input id="itemMin" type="number" min="0" step="0.01" placeholder="حد التنبيه"></div><button onclick="addItem()">إضافة الصنف</button></div>
-<div class="card section"><h2>حركة المخزن / صرف أو إضافة</h2><div class="formrow"><select id="stockItem"></select><select id="stockType"><option value="in">إضافة للمخزن</option><option value="out">صرف من المخزن</option></select><input id="stockQty" type="number" min="0.01" step="0.01" placeholder="الكمية"><input id="stockNote" placeholder="سبب الحركة / اسم العميل"></div><button onclick="moveStock()">تسجيل الحركة</button></div>
-<div class="card section"><h2>الأصناف الحالية</h2><div class="tablewrap"><table><thead><tr><th>الصنف</th><th>الوحدة</th><th>الرصيد</th><th>حد التنبيه</th><th>الحالة</th></tr></thead><tbody id="stockRows"></tbody></table></div></div></section>
+<section class="view" id="inventory"><div class="card"><h2>إضافة صنف للمخزن</h2><div class="formrow"><input id="itemName" placeholder="اسم الصنف"><select id="itemUnit"><option>قطعة</option><option>جرام</option><option>مللي</option></select><input id="itemQty" type="number" min="0" step="0.01" placeholder="الكمية الحالية"><input id="itemMin" type="number" min="0" step="0.01" placeholder="حد التنبيه"></div><button onclick="addItem()">إضافة الصنف</button></div><div class="card section"><h2>حركة المخزن / صرف أو إضافة</h2><div class="formrow"><select id="stockItem"></select><select id="stockType"><option value="in">إضافة للمخزن</option><option value="out">صرف من المخزن</option></select><input id="stockQty" type="number" min="0.01" step="0.01" placeholder="الكمية"><input id="stockNote" placeholder="سبب الحركة / اسم العميل"></div><button onclick="moveStock()">تسجيل الحركة</button></div><div class="card section"><h2>الأصناف الحالية</h2><div class="tablewrap"><table><thead><tr><th>الصنف</th><th>الوحدة</th><th>الرصيد</th><th>حد التنبيه</th><th>الحالة</th></tr></thead><tbody id="stockRows"></tbody></table></div></div></section>
 <section class="view" id="payroll"><div class="card"><h2>تسجيل صرف راتب أو سلفة</h2><div class="formrow"><select id="payWorker"></select><select id="payType"><option value="راتب">راتب</option><option value="سلفة">سلفة</option><option value="مكافأة">مكافأة</option><option value="خصم">خصم</option></select><input id="payAmount" type="number" min="0" placeholder="المبلغ بالجنيه"><input id="payNote" placeholder="ملاحظات"></div><button onclick="addPayment()">حفظ الحركة</button></div><div class="card section"><h2>كشف الرواتب والحركات</h2><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>العامل</th><th>نوع الحركة</th><th>المبلغ</th><th>ملاحظات</th></tr></thead><tbody id="payRows"></tbody></table></div></div></section>
 <section class="view" id="reports"><div class="grid"><div class="card stat"><small>إجمالي الإيرادات</small><strong id="repRevenue">0 ج.م</strong></div><div class="card stat"><small>إجمالي العمولات</small><strong id="repCommission">0 ج.م</strong></div><div class="card stat"><small>الرواتب والسلف والمكافآت</small><strong id="repPayroll">0 ج.م</strong></div><div class="card stat"><small>عدد الفواتير</small><strong id="repCount">0</strong></div></div><div class="card section"><h2>تقرير حركة الكاشير</h2><div class="formrow"><input id="fromDate" type="date"><input id="toDate" type="date"><button onclick="renderReports()">عرض التقرير</button><button class="secondary" onclick="window.print()">طباعة التقرير</button></div><div id="reportSummary" class="hint"></div><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>عدد الفواتير</th><th>الإيراد</th><th>العمولات</th></tr></thead><tbody id="reportRows"></tbody></table></div></div></section>
-<section class="view" id="settings"><div class="card"><h2>إعدادات النظام</h2><p>اسم النظام: BARBER PRO</p><p>العملة: الجنيه المصري (ج.م)</p><p>عدد الفروع: فرع واحد</p><p>وحدات المخزن: جرام / مللي / قطعة</p><p class="hint">هذه نسخة أولية تعمل على نفس المتصفح والجهاز. لا يوجد حتى الآن تسجيل دخول آمن أو مزامنة بين أجهزة متعددة أو نسخ احتياطي سحابي.</p><button class="danger" onclick="if(confirm('مسح كل بيانات النسخة التجريبية؟')){localStorage.removeItem('barberProData');location.reload()}">مسح بيانات التجربة</button></div></section>
+<section class="view" id="settings"><div class="card"><h2>إعدادات النظام</h2><p>اسم النظام: BARBER PRO</p><p>العملة: الجنيه المصري (ج.م)</p><p>قاعدة البيانات: Supabase</p><p class="hint">تأكد من ضبط سياسات RLS في Supabase قبل استخدام بيانات حقيقية. الصلاحيات الظاهرة هنا لا تغني عن حماية قاعدة البيانات.</p><button class="danger" onclick="if(confirm('مسح كل بيانات النسخة المحلية؟')){localStorage.removeItem('barberProData');location.reload()}">مسح بيانات التجربة المحلية</button></div></section>
 </main></div>
 <script>
+'use strict';
 const SUPABASE_URL='https://bqemasjgwndopjozmqtg.supabase.co';
 const SUPABASE_KEY='sb_publishable_Pa99Y51izyHqM3N_Ljf13Q_2WyGVJPh';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,currentRole='cashier';
 let db={employees:[],sales:[],items:[],payments:[],stockMoves:[]};
+const $=id=>document.getElementById(id);
 const money=n=>(Number(n)||0).toLocaleString('ar-EG')+' ج.م';
-const now=()=>new Date().toLocaleString('ar-EG');
 const dateKey=d=>new Date(d).toISOString().slice(0,10);
+const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showLoginError(message){$('authMsg').textContent=message||'';}
 async function loadCloud(){
  const {data,error}=await sb.from('barber_data').select('data').eq('id',1).maybeSingle();
  if(error) throw error;
  db=data?.data||{employees:[],sales:[],items:[],payments:[],stockMoves:[]};
+ db.employees ||= []; db.sales ||= []; db.items ||= []; db.payments ||= []; db.stockMoves ||= [];
  render();
 }
 async function save(){
+ if(!currentUser) return alert('سجل الدخول أولاً');
  const {error}=await sb.from('barber_data').upsert({id:1,data:db,updated_by:currentUser.id,updated_at:new Date().toISOString()});
- if(error){alert('تعذر حفظ البيانات أونلاين: '+error.message);return}
+ if(error){alert('تعذر حفظ البيانات أونلاين: '+error.message);return;}
  render();
 }
-function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.getElementById('pageTitle').textContent=document.querySelector('[data-view="'+v+'"]').textContent}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.view));
-function addEmployee(){let name=empName.value.trim();if(!name)return alert('اكتب اسم العامل');db.employees.push({id:Date.now(),name,phone:empPhone.value,salary:+empSalary.value||0,rate:+empRate.value||0});empName.value=empPhone.value=empSalary.value=empRate.value='';save()}
-function addSale(){let worker=db.employees.find(e=>e.id==workerSelect.value);if(!worker)return alert('أضف عامل أولاً');let service=serviceSelect.value.split('|')[0],price=+servicePrice.value||+serviceSelect.value.split('|')[1]||0;if(price<0)return;db.sales.unshift({id:Date.now(),date:new Date().toISOString(),client:clientName.value||'عميل نقدي',worker:worker.name,workerId:worker.id,service,details:serviceDetails.value,payment:payment.value,price,commission:+commission.value||price*worker.rate/100});saleMessage.innerHTML='<div class="badge">تم حفظ الفاتورة بنجاح</div>';clientName.value=serviceDetails.value=servicePrice.value=commission.value='';save()}
-serviceSelect.onchange=()=>{let p=serviceSelect.value.split('|')[1];servicePrice.value=p;invoiceTotal.textContent=money(p)};servicePrice.oninput=()=>invoiceTotal.textContent=money(servicePrice.value);
-function addItem(){let name=itemName.value.trim();if(!name)return alert('اكتب اسم الصنف');db.items.push({id:Date.now(),name,unit:itemUnit.value,qty:+itemQty.value||0,min:+itemMin.value||0});itemName.value=itemQty.value=itemMin.value='';save()}
-function moveStock(){let it=db.items.find(i=>i.id==stockItem.value),q=+stockQty.value;if(!it||q<=0)return alert('اختر صنفاً واكتب كمية صحيحة');if(stockType.value==='out'&&q>it.qty)return alert('الكمية المطلوبة أكبر من رصيد المخزن');it.qty+=stockType.value==='in'?q:-q;db.stockMoves=db.stockMoves||[];db.stockMoves.unshift({date:now(),name:it.name,type:stockType.value,qty:q,unit:it.unit,note:stockNote.value});stockQty.value=stockNote.value='';save()}
-function addPayment(){let e=db.employees.find(x=>x.id==payWorker.value),a=+payAmount.value;if(!e||a<=0)return alert('اختر العامل واكتب مبلغاً صحيحاً');db.payments.unshift({date:now(),worker:e.name,type:payType.value,amount:a,note:payNote.value});payAmount.value=payNote.value='';save()}
-function render(){let today=dateKey(new Date()),tod=db.sales.filter(s=>dateKey(s.date)===today),sum=a=>a.reduce((t,x)=>t+x.price,0);
-todayRevenue.textContent=money(sum(tod));todayClients.textContent=tod.length;todayExpenses.textContent=money(db.payments.filter(p=>p.type!=='خصم').reduce((t,p)=>t+p.amount,0));employeeCount.textContent=db.employees.length;
-recentSales.innerHTML=tod.slice(0,6).map(s=>`<tr><td>${new Date(s.date).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</td><td>${s.client}</td><td>${s.worker}</td><td>${money(s.price)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد فواتير اليوم</td></tr>';
-workerSelect.innerHTML=payWorker.innerHTML=db.employees.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');employeeRows.innerHTML=db.employees.map(e=>`<tr><td>${e.name}</td><td>${e.phone||'-'}</td><td>${money(e.salary)}</td><td>${e.rate}%</td><td>${money(db.sales.filter(s=>s.workerId===e.id).reduce((t,s)=>t+s.price,0))}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لم تتم إضافة عمال بعد</td></tr>';
-stockItem.innerHTML=db.items.map(i=>`<option value="${i.id}">${i.name} (${i.qty} ${i.unit})</option>`).join('');stockRows.innerHTML=db.items.map(i=>`<tr><td>${i.name}</td><td>${i.unit}</td><td>${i.qty}</td><td>${i.min}</td><td>${i.qty<=i.min?'<span style="color:#c44848">مخزون منخفض</span>':'<span class="badge">متوفر</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">المخزن فارغ</td></tr>';
-lowStock.innerHTML=db.items.filter(i=>i.qty<=i.min).map(i=>`<p>⚠ ${i.name}: متبقي ${i.qty} ${i.unit}</p>`).join('')||'لا توجد أصناف وصلت لحد التنبيه.';
-salesRows.innerHTML=db.sales.map(s=>`<tr><td>${new Date(s.date).toLocaleString('ar-EG')}</td><td>${s.client}</td><td>${s.worker}</td><td>${s.service} ${s.details?'— '+s.details:''}</td><td>${s.payment}</td><td>${money(s.price)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد فواتير مسجلة</td></tr>';
-payRows.innerHTML=db.payments.map(p=>`<tr><td>${p.date}</td><td>${p.worker}</td><td>${p.type}</td><td>${money(p.amount)}</td><td>${p.note||'-'}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد حركات رواتب</td></tr>';
-repRevenue.textContent=money(sum(db.sales));repCommission.textContent=money(db.sales.reduce((t,s)=>t+s.commission,0));repPayroll.textContent=money(db.payments.reduce((t,p)=>t+(p.type==='خصم'?-p.amount:p.amount),0));repCount.textContent=db.sales.length;renderReports();
+async function startApp(user){
+ currentUser=user;
+ const {data:profile,error}=await sb.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();
+ if(error) throw error;
+ if(!profile) throw new Error('حسابك موجود في Authentication لكن لا يوجد له صف في profiles. أضف صفاً بنفس UID.');
+ currentRole=profile.role||'cashier';
+ await loadCloud();
+ $('userBadge').textContent='● '+currentRole+' · '+(profile.full_name||user.email||'مستخدم');
+ $('authScreen').style.display='none';
 }
-function renderReports(){let f=fromDate.value||'0000-01-01',t=toDate.value||'9999-12-31',a=db.sales.filter(s=>dateKey(s.date)>=f&&dateKey(s.date)<=t),total=a.reduce((n,s)=>n+s.price,0),com=a.reduce((n,s)=>n+s.commission,0);reportSummary.textContent=`عدد الفواتير: ${a.length} — إجمالي الإيراد: ${money(total)} — العمولات: ${money(com)} — صافي بعد العمولات: ${money(total-com)}`;let groups={};a.forEach(s=>{let d=dateKey(s.date);groups[d]=groups[d]||{n:0,total:0,com:0};groups[d].n++;groups[d].total+=s.price;groups[d].com+=s.commission});reportRows.innerHTML=Object.keys(groups).sort().reverse().map(d=>`<tr><td>${d}</td><td>${groups[d].n}</td><td>${money(groups[d].total)}</td><td>${money(groups[d].com)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد بيانات في الفترة المحددة</td></tr>'}
-render();
-</script></body></html>
+$('loginBtn').addEventListener('click',async()=>{
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||!password){showLoginError('اكتب البريد الإلكتروني وكلمة المرور');return;}
+ $('loginBtn').disabled=true;showLoginError('جاري تسجيل الدخول...');
+ try{
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error) throw error;
+  await startApp(data.user);
+ }catch(e){showLoginError('تعذر تسجيل الدخول: '+(e.message||'خطأ غير معروف'));}
+ finally{$('loginBtn').disabled=false;}
+});
+$('logoutBtn').addEventListener('click',async()=>{
+ const {error}=await sb.auth.signOut();
+ if(error){alert(error.message);return;}
+ location.reload();
+});
+async function initAuth(){
+ try{
+  const {data,error}=await sb.auth.getSession();
+  if(error) throw error;
+  if(data.session) await startApp(data.session.user);
+ }catch(e){showLoginError('تعذر فتح البرنامج: '+(e.message||''));}
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));
+ $('pageTitle').textContent=b.textContent;
+}));
+async function addEmployee(){
+ const name=$('empName').value.trim();if(!name)return alert('اكتب اسم العامل');
+ db.employees.push({id:Date.now(),name,phone:$('empPhone').value,salary:+$('empSalary').value||0,rate:+$('empRate').value||0});
+ $('empName').value=$('empPhone').value=$('empSalary').value=$('empRate').value='';await save();
+}
+async function addSale(){
+ const worker=db.employees.find(e=>e.id==$('workerSelect').value); 
+ if(!worker)return alert('أضف عامل أولاً');
+ const parts=$('serviceSelect').value.split('|'),service=parts[0],price=+$('servicePrice').value||+parts[1]||0;
+ if(price<0)return;
+ db.sales.unshift({id:Date.now(),date:new Date().toISOString(),client:$('clientName').value||'عميل نقدي',worker:worker.name,workerId:worker.id,service,details:$('serviceDetails').value,payment:$('payment').value,price,commission:+$('commission').value||price*worker.rate/100});
+ $('saleMessage').innerHTML='<div class="badge">تم حفظ الفاتورة</div>';
+ $('clientName').value=$('serviceDetails').value=$('servicePrice').value=$('commission').value='';
+ await save();
+}
+$('serviceSelect').addEventListener('change',()=>{const p=$('serviceSelect').value.split('|')[1];$('servicePrice').value=p;$('invoiceTotal').textContent=money(p);});
+$('servicePrice').addEventListener('input',()=>$('invoiceTotal').textContent=money($('servicePrice').value));
+async function addItem(){
+ const name=$('itemName').value.trim();if(!name)return alert('اكتب اسم الصنف');
+ db.items.push({id:Date.now(),name,unit:$('itemUnit').value,qty:+$('itemQty').value||0,min:+$('itemMin').value||0});
+ $('itemName').value=$('itemQty').value=$('itemMin').value='';await save();
+}
+async function moveStock(){
+ const it=db.items.find(i=>i.id==$('stockItem').value),q=+$('stockQty').value;
+ if(!it||q<=0)return alert('اختر صنفاً واكتب كمية صحيحة');
+ if($('stockType').value==='out'&&q>it.qty)return alert('الكمية المطلوبة أكبر من رصيد المخزن');
+ it.qty+=$('stockType').value==='in'?q:-q;
+ db.stockMoves.unshift({date:new Date().toLocaleString('ar-EG'),name:it.name,type:$('stockType').value,qty:q,unit:it.unit,note:$('stockNote').value});
+ $('stockQty').value=$('stockNote').value='';await save();
+}
+async function addPayment(){
+ const e=db.employees.find(x=>x.id==$('payWorker').value),a=+$('payAmount').value;
+ if(!e||a<=0)return alert('اختر العامل واكتب مبلغاً صحيحاً');
+ db.payments.unshift({date:new Date().toLocaleString('ar-EG'),worker:e.name,type:$('payType').value,amount:a,note:$('payNote').value});
+ $('payAmount').value=$('payNote').value='';await save();
+}
+function render(){
+ const today=dateKey(new Date()),tod=db.sales.filter(s=>dateKey(s.date)===today),sum=a=>a.reduce((t,x)=>t+(Number(x.price)||0),0);
+ $('todayRevenue').textContent=money(sum(tod));$('todayClients').textContent=tod.length;
+ $('todayExpenses').textContent=money(db.payments.filter(p=>p.type!=='خصم').reduce((t,p)=>t+(+p.amount||0),0));
+ $('employeeCount').textContent=db.employees.length;
+ $('recentSales').innerHTML=tod.slice(0,6).map(s=>`<tr><td>${new Date(s.date).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</td><td>${safe(s.client)}</td><td>${safe(s.worker)}</td><td>${money(s.price)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد فواتير اليوم</td></tr>';
+ const workerOptions=db.employees.map(e=>`<option value="${e.id}">${safe(e.name)}</option>`).join('');
+ $('workerSelect').innerHTML=$('payWorker').innerHTML=workerOptions;
+ $('employeeRows').innerHTML=db.employees.map(e=>`<tr><td>${safe(e.name)}</td><td>${safe(e.phone||'-')}</td><td>${money(e.salary)}</td><td>${e.rate||0}%</td><td>${money(db.sales.filter(s=>s.workerId===e.id).reduce((t,s)=>t+(+s.price||0),0))}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لم تتم إضافة عمال بعد</td></tr>';
+ $('stockItem').innerHTML=db.items.map(i=>`<option value="${i.id}">${safe(i.name)} (${i.qty} ${safe(i.unit)})</option>`).join('');
+ $('stockRows').innerHTML=db.items.map(i=>`<tr><td>${safe(i.name)}</td><td>${safe(i.unit)}</td><td>${i.qty}</td><td>${i.min}</td><td>${i.qty<=i.min?'<span style="color:#c44848">مخزون منخفض</span>':'<span class="badge">متوفر</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">المخزن فارغ</td></tr>';
+ $('lowStock').innerHTML=db.items.filter(i=>i.qty<=i.min).map(i=>`<p>⚠ ${safe(i.name)}: متبقي ${i.qty} ${safe(i.unit)}</p>`).join('')||'لا توجد أصناف وصلت لحد التنبيه.';
+ $('salesRows').innerHTML=db.sales.map(s=>`<tr><td>${new Date(s.date).toLocaleString('ar-EG')}</td><td>${safe(s.client)}</td><td>${safe(s.worker)}</td><td>${safe(s.service)} ${s.details?'— '+safe(s.details):''}</td><td>${safe(s.payment)}</td><td>${money(s.price)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد فواتير مسجلة</td></tr>';
+ $('payRows').innerHTML=db.payments.map(p=>`<tr><td>${safe(p.date)}</td><td>${safe(p.worker)}</td><td>${safe(p.type)}</td><td>${money(p.amount)}</td><td>${safe(p.note||'-')}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد حركات رواتب</td></tr>';
+ $('repRevenue').textContent=money(sum(db.sales));$('repCommission').textContent=money(db.sales.reduce((t,s)=>t+(+s.commission||0),0));
+ $('repPayroll').textContent=money(db.payments.reduce((t,p)=>t+(p.type==='خصم'?-(+p.amount||0):(+p.amount||0)),0));$('repCount').textContent=db.sales.length;
+ renderReports();
+}
+function renderReports(){
+ const f=$('fromDate').value||'0000-01-01',t=$('toDate').value||'9999-12-31';
+ const a=db.sales.filter(s=>dateKey(s.date)>=f&&dateKey(s.date)<=t),total=a.reduce((n,s)=>n+(+s.price||0),0),com=a.reduce((n,s)=>n+(+s.commission||0),0);
+ $('reportSummary').textContent=`عدد الفواتير: ${a.length} — إجمالي الإيراد: ${money(total)} — العمولات: ${money(com)} — صافي بعد العمولات: ${money(total-com)}`;
+ const groups={};a.forEach(s=>{const d=dateKey(s.date);groups[d]||={n:0,total:0,com:0};groups[d].n++;groups[d].total+=+s.price||0;groups[d].com+=+s.commission||0;});
+ $('reportRows').innerHTML=Object.keys(groups).sort().reverse().map(d=>`<tr><td>${d}</td><td>${groups[d].n}</td><td>${money(groups[d].total)}</td><td>${money(groups[d].com)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد بيانات في الفترة المحددة</td></tr>';
+}
+initAuth();
+</script>
+</body>
+</html>
